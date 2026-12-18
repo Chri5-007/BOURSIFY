@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boursify — Bourses d’études internationales</title>
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p:#8ED9CC;--pb:#8ED9CC;--n:#FFFFFF;--bg:#121212;--line:#2A2A2A;
+  --card:#181818;--card2:#202020;--ok:#7CF0AE;--okbg:#10351F;
+  --warn:#FCD34D;--warnbg:#3A2C0A;--err:#FCA5A5;--errbg:#3F1515;
+  --mute:#B3B3B3;--pbg:#242424;--r:14px;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--n);font-family:var(--sans);line-height:1.55;font-size:15px}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.18;margin:0 0 .5em}
+h1{font-size:clamp(24px,3.6vw,38px)}
+h2{font-size:21px;margin-top:26px}
+h3{font-size:17px}
+p{margin:.35em 0 .85em}
+a{color:var(--p)}
+header{background:#000;border-bottom:1px solid var(--line);z-index:10}
+.bar{display:flex;align-items:center;gap:14px;padding:14px 20px;flex-wrap:wrap}
+.logo{background:none;border:0;padding:6px 8px;margin:-6px -8px 0;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;gap:12px;text-align:left;transition:background .15s ease}
+.logo:hover{background:#151515}
+.logo-badge{width:46px;height:46px;border-radius:13px;overflow:hidden;flex:none;border:1px solid rgba(142,217,204,.35);box-shadow:0 6px 18px rgba(142,217,204,.16);background:#8ED9CC}
+.logo-img{display:block;width:100%;height:100%;object-fit:contain}
+.logo-text{display:flex;flex-direction:column;line-height:1.15}
+.logo-title{font-size:19px;font-weight:700;color:#fff;letter-spacing:-.02em}
+.logo-sub{font-size:11.5px;color:var(--p);font-weight:500;margin-top:2px}
+nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+nav button{background:none;border:0;font:inherit;color:var(--mute);font-weight:600;padding:7px 10px;border-radius:8px;cursor:pointer}
+nav button:hover{color:#fff;background:#1A1A1A}
+nav button[aria-current=page]{color:var(--p);background:#15292A}
+.user-pill{font-size:12.5px;padding:6px 12px;border-radius:999px;background:#16291E;color:var(--ok);font-weight:600;border:1px solid #24573B}
+.user-pill.admin{background:#2B1F42;color:#D8B4FE;border-color:#5B21B6}
+main{max-width:1200px;margin:0 auto;padding:24px 20px 60px}
+footer{max-width:1200px;margin:0 auto;padding:0 20px 40px;color:var(--mute);font-size:13px}
+.btn{font:inherit;font-weight:600;border-radius:999px;padding:10px 18px;border:1px solid var(--pb);background:var(--pb);color:#000;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s ease}
+.btn:hover{transform:scale(1.02)}
+.btn.ghost{background:transparent;color:#fff;border-color:#555}
+.btn.soft{background:#2A2A2A;color:#fff;border-color:transparent}
+.btn.danger{background:#7F1D1D;color:#FECACA;border-color:#991B1B}
+.btn.sm{padding:6px 12px;font-size:13px}
+.link{background:none;border:0;padding:0;font:inherit;color:var(--p);cursor:pointer;text-decoration:underline}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.muted{color:var(--mute);font-size:14px}
+.small{font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#262626;color:#fff;margin:0 6px 6px 0}
+.tag.ok{background:var(--okbg);color:var(--ok)}
+.tag.warn{background:var(--warnbg);color:var(--warn)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.hero{background:linear-gradient(155deg,#2A7D74 0%,#17443F 55%,#181818 100%);border-radius:18px;padding:30px 28px;margin-bottom:18px;border:1px solid #2E5E58}
+.lead{font-size:16.5px;color:#D6EAE0;max-width:66ch}
+.hero-inner{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.hero-inner>div:first-child{flex:1 1 420px;min-width:0}
+.hero-inner>.hero-logo-wrap{flex:0 0 185px;width:185px;height:185px;border-radius:36px;overflow:hidden;border:1px solid rgba(142,217,204,.42);box-shadow:0 20px 40px rgba(0,0,0,.45),0 0 0 8px rgba(142,217,204,.08);background:#8ED9CC}
+.hero-logo{width:100%;height:100%;object-fit:contain;display:block}
+@media (max-width:700px){.hero-inner>.hero-logo-wrap{flex:0 0 120px;width:120px;height:120px;border-radius:24px}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:18px 0}
+.stat strong{font-size:28px;display:block;line-height:1.1;color:var(--p)}
+.countries{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:14px}
+.country{text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:transform .15s ease,border-color .15s ease}
+.country:hover{transform:translateY(-2px);border-color:var(--p);background:#202020}
+.flag-badge{display:inline-flex;align-items:center;justify-content:center;width:44px;height:28px;border-radius:6px;background:#252525;border:1px solid #3A3A3A;font-size:12px;font-weight:700;color:var(--p)}
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:16px}
+.offer{display:flex;flex-direction:column;gap:10px}
+.offer:hover{border-color:#3D3D3D;background:#1D1D1D}
+.school-img{width:100%;aspect-ratio:640/280;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#10202E}
+.school-img img{width:100%;height:100%;object-fit:cover;display:block}
+.school-comment{background:#141E19;border-left:3px solid var(--p);padding:10px 12px;border-radius:0 8px 8px 0;font-size:13.5px;color:#D8E8DF}
+.filters-bar{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;margin:16px 0}
+@media(max-width:760px){.filters-bar{grid-template-columns:1fr}}
+input,select,textarea{width:100%;padding:10px 13px;font:inherit;border:1px solid #333;border-radius:10px;background:#222;color:#fff}
+textarea{min-height:80px;resize:vertical}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:5px;color:var(--mute)}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
+.meta-item strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.meta-item span{font-size:14px;font-weight:600}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal{background:#1E1E1E;border:1px solid #333;border-radius:16px;max-width:480px;width:100%;padding:24px;max-height:92vh;overflow-y:auto}
+.alert{padding:11px 14px;border-radius:10px;font-size:13.5px;margin-bottom:12px}
+.alert.err{background:var(--errbg);color:var(--err);border:1px solid #7F1D1D}
+.alert.ok{background:var(--okbg);color:var(--ok);border:1px solid #166534}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:14px}
+table{width:100%;border-collapse:collapse;min-width:680px}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;font-size:13.5px;vertical-align:top}
+th{color:var(--mute);font-weight:600;background:#151515}
+@media(min-width:940px){
+  header{position:fixed;top:0;bottom:0;left:0;width:240px;overflow-y:auto;border-bottom:0;border-right:1px solid var(--line)}
+  .bar{flex-direction:column;align-items:stretch;padding:24px 16px;height:100%;gap:22px}
+  .logo{max-width:184px}
+  nav{flex:1;flex-direction:column;align-items:stretch;gap:6px}
+  nav button{text-align:left}
+  main,footer{margin-left:240px;max-width:none}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const state = {
+  view: 'accueil',
+  loadError: '',
+  paysList: [],
+  bourses: [],
+  ecoles: [],
+  favoris: [],
+  suivis: [],
+  adminBourses: [],
+  journal: [],
+  selectedPaysId: '',
+  selectedNiveau: '',
+  q: '',
+  selectedBourseId: null,
+  session: JSON.parse(localStorage.getItem('boursify_session') || 'null'),
+  authModal: false,
+  authTab: 'login',
+  authError: '',
+  toast: ''
+};
+
+const app = document.getElementById('app');
+
+async function api(url, opts = {}) {
+  const headers = Object.assign({'Content-Type': 'application/json'}, opts.headers || {});
+  if (state.session && state.session.token) {
+    headers['X-Auth-Token'] = state.session.token;
+  }
+  const res = await fetch(url, Object.assign({}, opts, {headers}));
+  if (res.status === 401 && state.session) {
+    state.session = null;
+    localStorage.removeItem('boursify_session');
+  }
+  const text = await res.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch { data = text; }
+  if (!res.ok) throw new Error((data && data.erreur) || ('Erreur HTTP ' + res.status));
+  return data;
+}
+
+function saveSession(user) {
+  state.session = user;
+  if (user) localStorage.setItem('boursify_session', JSON.stringify(user));
+  else localStorage.removeItem('boursify_session');
+}
+
+function isAdmin() {
+  return state.session && state.session.role === 'ADMINISTRATEUR';
+}
+
+function isLoggedIn() {
+  return Boolean(state.session && state.session.token);
+}
+
+function setToast(msg) {
+  state.toast = msg;
+  render();
+  setTimeout(() => { if (state.toast === msg) { state.toast = ''; render(); } }, 3500);
+}
+
+async function initData() {
+  try {
+    const [pays, bourses, ecoles] = await Promise.all([
+      api('/api/pays'),
+      api('/api/bourses'),
+      api('/api/ecoles')
+    ]);
+    state.paysList = pays || [];
+    state.bourses = bourses || [];
+    state.ecoles = ecoles || [];
+    state.loadError = state.bourses.length ? '' :
+      'Aucune bourse reçue du serveur. Initialisez la base Boursify_db avec BOURSIFY_DB_COMPLET.sql.';
+    if (isLoggedIn()) {
+      await loadUserData();
+    }
+  } catch (e) {
+    console.error(e);
+    state.loadError = 'Impossible de joindre le serveur (' + e.message + '). Lancez le backend puis ouvrez http://localhost:8080/ (et non le fichier HTML directement).';
+  }
+  render();
+}
+
+async function loadUserData() {
+  if (!isLoggedIn()) return;
+  try {
+    const [favs, suivis] = await Promise.all([
+      api('/api/etudiant/favoris'),
+      api('/api/etudiant/suivis')
+    ]);
+    state.favoris = favs || [];
+    state.suivis = suivis || [];
+    if (isAdmin()) {
+      const [allB, journal] = await Promise.all([
+        api('/api/admin/bourses'),
+        api('/api/admin/journal')
+      ]);
+      state.adminBourses = allB || [];
+      state.journal = journal || [];
+    }
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+function nav(view) {
+  state.view = view;
+  render();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function openCountry(paysId) {
+  state.selectedPaysId = String(paysId);
+  state.view = 'catalogue';
+  render();
+}
+
+function openBourse(id) {
+  state.selectedBourseId = id;
+  state.view = 'offre';
+  render();
+}
+
+function filteredBourses() {
+  const q = state.q.trim().toLowerCase();
+  const pid = state.selectedPaysId ? Number(state.selectedPaysId) : null;
+  const niv = state.selectedNiveau.toLowerCase();
+  return state.bourses.filter(b => {
+    if (pid && (!b.paysAccueil || b.paysAccueil.id !== pid)) return false;
+    if (niv && !b.niveauRequis.toLowerCase().includes(niv)) return false;
+    if (q) {
+      const hay = [
+        b.titre, b.description, b.montant,
+        b.paysAccueil ? b.paysAccueil.nomPays : '',
+        b.universite ? b.universite.nomUniversite : '',
+        b.universite ? b.universite.ville : ''
+      ].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function isFav(bourseId) {
+  return state.favoris.some(f => f.bourse && f.bourse.id === bourseId);
+}
+
+async function toggleFav(bourseId) {
+  if (!isLoggedIn()) { state.authModal = true; render(); return; }
+  try {
+    if (isFav(bourseId)) {
+      await api('/api/etudiant/favoris/' + bourseId, {method: 'DELETE'});
+      setToast('Retirée des favoris.');
+    } else {
+      await api('/api/etudiant/favoris/' + bourseId, {method: 'POST'});
+      setToast('Bourse ajoutée aux favoris.');
+    }
+    await loadUserData();
+    render();
+  } catch (e) { setToast(e.message); }
+}
+
+async function saveSuivi(bourseId) {
+  if (!isLoggedIn()) { state.authModal = true; render(); return; }
+  const statut = document.getElementById('suivi-statut').value;
+  const notes = document.getElementById('suivi-notes').value;
+  try {
+    await api('/api/etudiant/suivis', {
+      method: 'POST',
+      body: JSON.stringify({bourseId, statut, notes})
+    });
+    await loadUserData();
+    setToast('Suivi de candidature enregistré.');
+  } catch (e) { setToast(e.message); }
+}
+
+function fillDemo(email, pwd) {
+  document.getElementById('login-email').value = email;
+  document.getElementById('login-pwd').value = pwd;
+}
+
+async function submitLogin(e) {
+  e.preventDefault();
+  state.authError = '';
+  const email = document.getElementById('login-email').value.trim();
+  const motDePasse = document.getElementById('login-pwd').value;
+  try {
+    const user = await api('/api/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({email, motDePasse})
+    });
+    saveSession(user);
+    state.authModal = false;
+    await loadUserData();
+    setToast(`Connecté en tant que ${user.role === 'ADMINISTRATEUR' ? 'Administrateur' : 'Étudiant'} (${user.prenom} ${user.nom}).`);
+    if (user.role === 'ADMINISTRATEUR') state.view = 'admin';
+    render();
+  } catch (err) {
+    state.authError = err.message;
+    render();
+  }
+}
+
+async function submitRegister(e) {
+  e.preventDefault();
+  state.authError = '';
+  const body = {
+    prenom: document.getElementById('reg-prenom').value.trim(),
+    nom: document.getElementById('reg-nom').value.trim(),
+    email: document.getElementById('reg-email').value.trim(),
+    motDePasse: document.getElementById('reg-pwd').value,
+    niveauEtude: document.getElementById('reg-niveau').value,
+    domaineEtude: document.getElementById('reg-domaine').value.trim()
+  };
+  try {
+    const user = await api('/api/auth/register', {method: 'POST', body: JSON.stringify(body)});
+    saveSession(user);
+    state.authModal = false;
+    await loadUserData();
+    setToast(`Compte étudiant créé pour ${user.prenom} ${user.nom}.`);
+    render();
+  } catch (err) {
+    state.authError = err.message;
+    render();
+  }
+}
+
+async function logout() {
+  try { await api('/api/auth/logout', {method: 'POST'}); } catch {}
+  saveSession(null);
+  state.favoris = [];
+  state.suivis = [];
+  state.adminBourses = [];
+  state.journal = [];
+  state.view = 'accueil';
+  setToast('Vous êtes déconnecté.');
+}
+
+async function createAdminBourse(e) {
+  e.preventDefault();
+  const body = {
+    titre: document.getElementById('adm-titre').value,
+    paysId: document.getElementById('adm-pays').value,
+    universiteId: document.getElementById('adm-univ').value || null,
+    niveauRequis: document.getElementById('adm-niveau').value,
+    montant: document.getElementById('adm-montant').value,
+    duree: document.getElementById('adm-duree').value,
+    langueRequise: document.getElementById('adm-langue').value,
+    lienOfficiel: document.getElementById('adm-lien').value,
+    dateLimite: document.getElementById('adm-limite').value,
+    description: document.getElementById('adm-desc').value
+  };
+  try {
+    await api('/api/admin/bourses', {method: 'POST', body: JSON.stringify(body)});
+    await initData();
+    setToast('Nouvelle bourse publiée et journalisée.');
+  } catch (err) { setToast(err.message); }
+}
+
+async function changeStatut(id, statut) {
+  try {
+    await api(`/api/admin/bourses/${id}/statut`, {method: 'PUT', body: JSON.stringify({statut})});
+    await initData();
+    setToast('Statut mis à jour.');
+  } catch (err) { setToast(err.message); }
+}
+
+async function deleteBourse(id) {
+  if (!confirm('Supprimer définitivement cette bourse ?')) return;
+  try {
+    await api(`/api/admin/bourses/${id}`, {method: 'DELETE'});
+    await initData();
+    setToast('Bourse supprimée.');
+  } catch (err) { setToast(err.message); }
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function schoolBlock(univ) {
+  if (!univ) return '';
+  const fallbackUrl = `/api/ecoles/${univ.id}/image.svg`;
+  const imgUrl = univ.imageUrl || fallbackUrl;
+  return `
+    <div class="school-img">
+      <img src="${esc(imgUrl)}" alt="Campus de ${esc(univ.nomUniversite)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${fallbackUrl}';">
+    </div>
+    ${univ.commentaire ? `<div class="school-comment"><strong>Commentaire école :</strong> ${esc(univ.commentaire)}</div>` : ''}
+  `;
+}
+
+function renderHeader() {
+  const b = (v, label) => `<button onclick="nav('${v}')" ${state.view === v ? 'aria-current="page"' : ''}>${label}</button>`;
+  const pill = isLoggedIn()
+    ? `<div class="user-pill ${isAdmin() ? 'admin' : ''}">${isAdmin() ? 'Admin' : 'Étudiant'} · ${esc(state.session.prenom)}</div>`
+    : `<div class="muted small">Mode visiteur</div>`;
+
+  return `
+    <header>
+      <div class="bar">
+        <button class="logo" onclick="nav('accueil')" aria-label="Boursify — Accueil">
+          <span class="logo-badge"><img class="logo-img" src="/logo.png" alt=""></span>
+          <span class="logo-text">
+            <span class="logo-title">Boursify</span>
+            <span class="logo-sub">Bourses mondiales</span>
+          </span>
+        </button>
+        <nav>
+          ${b('accueil', 'Accueil')}
+          ${b('catalogue', 'Bourses (' + state.bourses.length + ')')}
+          ${b('ecoles', 'Écoles & Campus (' + state.ecoles.length + ')')}
+          ${isLoggedIn() ? b('compte', 'Mon espace étudiant') : ''}
+          ${isAdmin() ? b('admin', 'Administration') : ''}
+        </nav>
+        <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px">
+          ${pill}
+          ${isLoggedIn()
+            ? `<button class="btn ghost sm" onclick="logout()">Déconnexion</button>`
+            : `<button class="btn sm" onclick="state.authModal=true;render()">Se connecter</button>`}
+        </div>
+      </div>
+    </header>
+  `;
+}
+
+function renderAccueil() {
+  const countByPays = id => state.bourses.filter(b => b.paysAccueil && b.paysAccueil.id === id).length;
+  return `
+    <section class="hero"><div class="hero-inner"><div>
+      <h1>Toutes les bourses internationales vérifiées, au même endroit.</h1>
+      <p class="lead">Explorez ${state.bourses.length} bourses réelles réparties dans ${state.paysList.length} pays, découvrez les universités d’accueil avec leurs campus illustrés et commentaires, et suivez vos candidatures.</p>
+      <div class="row" style="justify-content:flex-start;margin-top:14px">
+        <button class="btn" onclick="nav('catalogue')">Explorer les ${state.bourses.length} bourses</button>
+        <button class="btn soft" onclick="nav('ecoles')">Découvrir les ${state.ecoles.length} écoles</button>
+        ${!isLoggedIn() ? `<button class="btn ghost" onclick="state.authModal=true;render()">Connexion (Étudiant / Admin)</button>` : ''}
+      </div>
+    </div><div class="hero-logo-wrap"><img class="hero-logo" src="/logo.png" alt="Logo Boursify"></div></div></section>
+
+    <div class="stats">
+      <div class="card stat"><strong>${state.bourses.length}</strong><span class="muted">Bourses ouvertes référencées</span></div>
+      <div class="card stat"><strong>${state.paysList.length}</strong><span class="muted">Pays couverts (5+ bourses/pays)</span></div>
+      <div class="card stat"><strong>${state.ecoles.length}</strong><span class="muted">Écoles & universités détaillées</span></div>
+    </div>
+
+    <h2>Explorer par pays</h2>
+    <div class="countries">
+      ${state.paysList.map(p => `
+        <button class="card country" onclick="openCountry(${p.id})">
+          <div class="row" style="width:100%">
+            <span class="flag-badge">${esc(p.codeIso || 'INT')}</span>
+            <span class="tag ok">${countByPays(p.id)} bourses</span>
+          </div>
+          <h3>${esc(p.nomPays)}</h3>
+          <p class="muted small">${esc(p.description || '')}</p>
+        </button>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderCatalogueCards(list) {
+  if (list.length === 0) {
+    return `<div class="card" style="margin-top:16px"><p class="muted">Aucune bourse ne correspond à vos critères.</p></div>`;
+  }
+  return `<div class="grid-cards">${list.map(b => `
+    <article class="card offer">
+      ${schoolBlock(b.universite)}
+      <div class="row">
+        <span class="tag ok">${esc(b.paysAccueil ? b.paysAccueil.nomPays : '')}</span>
+        <span class="tag">${esc(b.niveauRequis)}</span>
+      </div>
+      <h3>${esc(b.titre)}</h3>
+      <p class="muted small">${esc(b.universite ? b.universite.nomUniversite + ' · ' + (b.universite.ville || '') : (b.organismeSource ? b.organismeSource.nomOrganisme : ''))}</p>
+      <p class="small">${esc(b.description)}</p>
+      <div class="row" style="margin-top:auto">
+        <span class="tag warn">${esc(b.montant || 'Voir détails')}</span>
+        <span class="muted small">Limite : ${esc(b.dateLimite)}</span>
+      </div>
+      <div class="row">
+        <button class="btn sm" onclick="openBourse(${b.id})">Voir fiche & école</button>
+        <button class="btn soft sm" onclick="toggleFav(${b.id})">${isFav(b.id) ? '★ Favori' : '☆ Favori'}</button>
+      </div>
+    </article>
+  `).join('')}</div>`;
+}
+
+function updateCatalogueResults() {
+  const list = filteredBourses();
+  const countEl = document.getElementById('catalogue-count');
+  const resultsEl = document.getElementById('catalogue-results');
+  if (countEl) countEl.textContent = list.length;
+  if (resultsEl) resultsEl.innerHTML = renderCatalogueCards(list);
+}
+
+function renderCatalogue() {
+  const list = filteredBourses();
+  return `
+    <div class="row">
+      <h1>Catalogue des bourses (<span id="catalogue-count">${list.length}</span>)</h1>
+      <button class="btn soft sm" onclick="state.selectedPaysId='';state.selectedNiveau='';state.q='';render()">Réinitialiser filtres</button>
+    </div>
+    <div class="filters-bar">
+      <input id="catalogue-search" type="search" placeholder="Rechercher une bourse, école, ville..." value="${esc(state.q)}" oninput="state.q=this.value;updateCatalogueResults()">
+      <select onchange="state.selectedPaysId=this.value;updateCatalogueResults()">
+        <option value="">Tous les pays (${state.paysList.length})</option>
+        ${state.paysList.map(p => `<option value="${p.id}" ${String(p.id)===state.selectedPaysId?'selected':''}>${esc(p.nomPays)}</option>`).join('')}
+      </select>
+      <select onchange="state.selectedNiveau=this.value;updateCatalogueResults()">
+        <option value="">Tous niveaux</option>
+        <option value="Licence" ${state.selectedNiveau==='Licence'?'selected':''}>Licence / Bachelor</option>
+        <option value="Master" ${state.selectedNiveau==='Master'?'selected':''}>Master</option>
+        <option value="Doctorat" ${state.selectedNiveau==='Doctorat'?'selected':''}>Doctorat / PhD</option>
+      </select>
+    </div>
+    <div id="catalogue-results">${renderCatalogueCards(list)}</div>
+  `;
+}
+
+function renderEcoles() {
+  return `
+    <h1>Écoles & Universités partenaires (${state.ecoles.length})</h1>
+    <p class="muted">Chaque établissement est présenté avec son visuel de campus, un commentaire étudiant/académique et ses points forts.</p>
+    <div class="grid-cards">
+      ${state.ecoles.map(u => `
+        <article class="card offer">
+          ${schoolBlock(u)}
+          <div class="row">
+            <span class="tag ok">${esc(u.pays ? u.pays.nomPays : '')} · ${esc(u.ville || '')}</span>
+            ${u.classement ? `<span class="tag">${esc(u.classement)}</span>` : ''}
+          </div>
+          <h3>${esc(u.nomUniversite)}</h3>
+          <div class="meta-grid" style="margin:6px 0">
+            <div class="meta-item"><strong>Fondation</strong><span>${u.anneeFondation || '—'}</span></div>
+            <div class="meta-item"><strong>Effectif</strong><span>${esc(u.nombreEtudiants || '—')}</span></div>
+          </div>
+          ${u.pointsForts ? `<p class="small"><strong>Points forts :</strong> ${esc(u.pointsForts)}</p>` : ''}
+          <div class="row" style="margin-top:auto">
+            ${u.siteWeb ? `<a class="btn soft sm" href="${esc(u.siteWeb)}" target="_blank" rel="noopener">Site de l’école</a>` : ''}
+            <button class="btn sm" onclick="openCountry(${u.pays ? u.pays.id : ''})">Bourses du pays</button>
+          </div>
+        </article>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderOffre() {
+  const b = state.bourses.find(x => x.id === state.selectedBourseId) || state.bourses[0];
+  if (!b) return `<p class="muted">Aucune bourse sélectionnée.</p>`;
+  const suivi = state.suivis.find(s => s.bourse && s.bourse.id === b.id);
+  const u = b.universite;
+  return `
+    <p class="muted small"><button class="link" onclick="nav('catalogue')">Catalogue</button> / ${esc(b.titre)}</p>
+    <div class="row">
+      <h1>${esc(b.titre)}</h1>
+      <button class="btn soft sm" onclick="toggleFav(${b.id})">${isFav(b.id) ? '★ Dans mes favoris' : '☆ Ajouter aux favoris'}</button>
+    </div>
+    <p>${esc(b.description)}</p>
+    <div class="meta-grid">
+      <div class="meta-item"><strong>Pays d’accueil</strong><span>${esc(b.paysAccueil ? b.paysAccueil.nomPays : '—')}</span></div>
+      <div class="meta-item"><strong>Niveau requis</strong><span>${esc(b.niveauRequis)}</span></div>
+      <div class="meta-item"><strong>Montant / Couverture</strong><span>${esc(b.montant || 'Voir site officiel')}</span></div>
+      <div class="meta-item"><strong>Durée</strong><span>${esc(b.duree || 'Variable')}</span></div>
+      <div class="meta-item"><strong>Langue requise</strong><span>${esc(b.langueRequise || 'Voir site')}</span></div>
+      <div class="meta-item"><strong>Date limite</strong><span>${esc(b.dateLimite)}</span></div>
+      <div class="meta-item"><strong>Organisme source</strong><span>${esc(b.organismeSource ? b.organismeSource.nomOrganisme : '—')}</span></div>
+      <div class="meta-item"><strong>Places estimées</strong><span>${b.placesRestantes != null ? b.placesRestantes : 'Non communiqué'}</span></div>
+    </div>
+
+    ${u ? `
+      <div class="card" style="margin:18px 0">
+        <h2>École d’accueil : ${esc(u.nomUniversite)}</h2>
+        ${schoolBlock(u)}
+        <div class="meta-grid">
+          <div class="meta-item"><strong>Ville</strong><span>${esc(u.ville || '—')}</span></div>
+          <div class="meta-item"><strong>Classement</strong><span>${esc(u.classement || '—')}</span></div>
+          <div class="meta-item"><strong>Année de fondation</strong><span>${u.anneeFondation || '—'}</span></div>
+          <div class="meta-item"><strong>Étudiants</strong><span>${esc(u.nombreEtudiants || '—')}</span></div>
+        </div>
+        ${u.pointsForts ? `<p><strong>Points forts :</strong> ${esc(u.pointsForts)}</p>` : ''}
+        ${b.historiqueEcole ? `<p><strong>Historique :</strong> ${esc(b.historiqueEcole)}</p>` : ''}
+        ${b.apportEcole ? `<p><strong>Apport de l’école :</strong> ${esc(b.apportEcole)}</p>` : ''}
+        ${u.siteWeb ? `<a class="btn soft sm" href="${esc(u.siteWeb)}" target="_blank" rel="noopener">Site officiel de l’université</a>` : ''}
+      </div>
+    ` : ''}
+
+    <div class="card" style="margin:18px 0">
+      <h3>Suivi de ma candidature</h3>
+      ${isLoggedIn() ? `
+        <div class="field">
+          <label>Statut actuel</label>
+          <select id="suivi-statut">
+            ${['A_PREPARER','EN_COURS','SOUMISE','ACCEPTEE','REFUSEE'].map(st =>
+              `<option value="${st}" ${suivi && suivi.statut===st?'selected':''}>${st}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field">
+          <label>Notes personnelles</label>
+          <textarea id="suivi-notes" placeholder="Ex : Lettre de motivation relue, releves traduits...">${esc(suivi ? suivi.notes || '' : '')}</textarea>
+        </div>
+        <button class="btn sm" onclick="saveSuivi(${b.id})">Enregistrer mon suivi</button>
+      ` : `<p class="muted">Connectez-vous pour enregistrer cette bourse dans votre suivi de candidature.</p>`}
+    </div>
+
+    <a class="btn" href="${esc(b.lienOfficiel)}" target="_blank" rel="noopener">Postuler sur le site officiel vérifié</a>
+  `;
+}
+
+function renderCompte() {
+  if (!isLoggedIn()) return `<p class="muted">Veuillez vous connecter.</p>`;
+  return `
+    <h1>Mon espace ${isAdmin() ? 'Administrateur' : 'Étudiant'}</h1>
+    <div class="card" style="margin-bottom:18px">
+      <div class="row">
+        <div>
+          <h3>${esc(state.session.prenom)} ${esc(state.session.nom)}</h3>
+          <p class="muted">${esc(state.session.email)} · Rôle détecté par le serveur : <strong>${esc(state.session.role)}</strong></p>
+        </div>
+        <span class="tag ok">${esc(state.session.niveauEtude || 'Profil actif')}</span>
+      </div>
+    </div>
+
+    <h2>Mes bourses favorites (${state.favoris.length})</h2>
+    <div class="grid-cards">
+      ${state.favoris.map(f => f.bourse ? `
+        <div class="card offer">
+          <h3>${esc(f.bourse.titre)}</h3>
+          <p class="muted small">${esc(f.bourse.paysAccueil ? f.bourse.paysAccueil.nomPays : '')} · Limite : ${esc(f.bourse.dateLimite)}</p>
+          <div class="row">
+            <button class="btn sm" onclick="openBourse(${f.bourse.id})">Ouvrir</button>
+            <button class="btn ghost sm" onclick="toggleFav(${f.bourse.id})">Retirer</button>
+          </div>
+        </div>
+      ` : '').join('')}
+    </div>
+    ${state.favoris.length === 0 ? `<p class="muted">Aucun favori pour le moment.</p>` : ''}
+
+    <h2>Suivi de mes candidatures (${state.suivis.length})</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Bourse</th><th>Statut</th><th>Notes</th><th>Action</th></tr></thead>
+        <tbody>
+          ${state.suivis.map(s => `
+            <tr>
+              <td><strong>${esc(s.bourse ? s.bourse.titre : '')}</strong></td>
+              <td><span class="tag ok">${esc(s.statut)}</span></td>
+              <td>${esc(s.notes || '—')}</td>
+              <td><button class="btn soft sm" onclick="openBourse(${s.bourse.id})">Modifier</button></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderAdmin() {
+  if (!isAdmin()) return `<div class="alert err">Accès réservé aux administrateurs.</div>`;
+  return `
+    <h1>Tableau de bord Administrateur</h1>
+    <p class="muted">Connecté avec privilèges <strong>ADMINISTRATEUR</strong>. Publiez, vérifiez ou archivez les bourses.</p>
+
+    <div class="card" style="margin:18px 0">
+      <h3>Publier une nouvelle bourse</h3>
+      <form onsubmit="createAdminBourse(event)">
+        <div class="filters-bar" style="grid-template-columns:1fr 1fr">
+          <div class="field"><label>Titre</label><input id="adm-titre" required></div>
+          <div class="field"><label>Pays d’accueil</label>
+            <select id="adm-pays">${state.paysList.map(p => `<option value="${p.id}">${esc(p.nomPays)}</option>`).join('')}</select>
+          </div>
+          <div class="field"><label>École / Université</label>
+            <select id="adm-univ"><option value="">Aucune</option>${state.ecoles.map(u => `<option value="${u.id}">${esc(u.nomUniversite)}</option>`).join('')}</select>
+          </div>
+          <div class="field"><label>Niveau requis</label><input id="adm-niveau" value="Master" required></div>
+          <div class="field"><label>Montant</label><input id="adm-montant" placeholder="Ex: 1 200 € / mois"></div>
+          <div class="field"><label>Durée</label><input id="adm-duree" placeholder="Ex: 2 ans"></div>
+          <div class="field"><label>Langue requise</label><input id="adm-langue" placeholder="Ex: Anglais B2"></div>
+          <div class="field"><label>Date limite</label><input id="adm-limite" type="date" value="2027-06-30" required></div>
+        </div>
+        <div class="field"><label>Lien officiel vérifié</label><input id="adm-lien" type="url" placeholder="https://..." required></div>
+        <div class="field"><label>Description</label><textarea id="adm-desc" required></textarea></div>
+        <button class="btn" type="submit">Publier la bourse</button>
+      </form>
+    </div>
+
+    <h2>Gestion des bourses (${state.adminBourses.length})</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Titre</th><th>Pays</th><th>Statut</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${state.adminBourses.map(b => `
+            <tr>
+              <td>${b.id}</td>
+              <td><strong>${esc(b.titre)}</strong></td>
+              <td>${esc(b.paysAccueil ? b.paysAccueil.nomPays : '—')}</td>
+              <td><span class="tag ${b.statut==='OUVERTE'?'ok':'warn'}">${esc(b.statut)}</span></td>
+              <td style="white-space:nowrap">
+                <button class="btn soft sm" onclick="changeStatut(${b.id},'OUVERTE')">Ouvrir</button>
+                <button class="btn ghost sm" onclick="changeStatut(${b.id},'ARCHIVEE')">Archiver</button>
+                <button class="btn danger sm" onclick="deleteBourse(${b.id})">Suppr.</button>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Journal des actions administrateur (${state.journal.length})</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Date</th><th>Admin</th><th>Action</th><th>Détails</th></tr></thead>
+        <tbody>
+          ${state.journal.map(j => `
+            <tr>
+              <td>${esc((j.dateAction || '').slice(0, 19).replace('T', ' '))}</td>
+              <td>${esc(j.administrateur ? j.administrateur.email : '')}</td>
+              <td><span class="tag">${esc(j.action)}</span></td>
+              <td>${esc(j.details)}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderAuthModal() {
+  if (!state.authModal) return '';
+  return `
+    <div class="modal-backdrop" onclick="if(event.target===this){state.authModal=false;render()}">
+      <div class="modal">
+        <div class="row" style="margin-bottom:12px">
+          <h2>${state.authTab === 'login' ? 'Connexion Boursify' : 'Inscription Étudiant'}</h2>
+          <button class="btn ghost sm" onclick="state.authModal=false;render()">Fermer</button>
+        </div>
+        <p class="muted small">Le serveur reconnaît automatiquement votre profil (<strong>Étudiant</strong> ou <strong>Administrateur</strong>) à partir de vos identifiants.</p>
+        <div class="row" style="justify-content:flex-start;margin-bottom:14px">
+          <button class="btn sm ${state.authTab==='login'?'':'soft'}" onclick="state.authTab='login';state.authError='';render()">Connexion</button>
+          <button class="btn sm ${state.authTab==='register'?'':'soft'}" onclick="state.authTab='register';state.authError='';render()">Créer un compte étudiant</button>
+        </div>
+        ${state.authError ? `<div class="alert err">${esc(state.authError)}</div>` : ''}
+        ${state.authTab === 'login' ? `
+          <form onsubmit="submitLogin(event)">
+            <div class="field"><label>Email</label><input id="login-email" type="email" required></div>
+            <div class="field"><label>Mot de passe</label><input id="login-pwd" type="password" required></div>
+            <button class="btn" style="width:100%" type="submit">Se connecter</button>
+          </form>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+            <p class="muted small">Comptes de démonstration :</p>
+            <div class="row" style="justify-content:flex-start">
+              <button type="button" class="btn soft sm" onclick="fillDemo('etudiant@boursify.org','Etudiant2026!')">Démo Étudiant</button>
+              <button type="button" class="btn soft sm" onclick="fillDemo('admin@boursify.org','Admin2026!')">Démo Admin</button>
+            </div>
+          </div>
+        ` : `
+          <form onsubmit="submitRegister(event)">
+            <div class="field"><label>Prénom</label><input id="reg-prenom" required></div>
+            <div class="field"><label>Nom</label><input id="reg-nom" required></div>
+            <div class="field"><label>Email</label><input id="reg-email" type="email" required></div>
+            <div class="field"><label>Mot de passe (6+ car.)</label><input id="reg-pwd" type="password" minlength="6" required></div>
+            <div class="field"><label>Niveau visé</label>
+              <select id="reg-niveau"><option>Licence</option><option selected>Master</option><option>Doctorat</option></select>
+            </div>
+            <div class="field"><label>Domaine d’étude</label><input id="reg-domaine" placeholder="Ex: Informatique, Droit, Économie"></div>
+            <button class="btn" style="width:100%" type="submit">Créer mon compte étudiant</button>
+          </form>
+        `}
+      </div>
+    </div>
+  `;
+}
+
+function render() {
+  const views = {accueil: renderAccueil, catalogue: renderCatalogue, ecoles: renderEcoles, offre: renderOffre, compte: renderCompte, admin: renderAdmin};
+  const body = (views[state.view] || renderAccueil)();
+  app.innerHTML = `
+    ${renderHeader()}
+    <main>
+      ${state.loadError ? `<div class="alert err">${esc(state.loadError)}</div>` : ''}
+      ${state.toast ? `<div class="alert ok">${esc(state.toast)}</div>` : ''}
+      ${body}
+    </main>
+    <footer>Boursify — API Spring Boot + PostgreSQL · ${state.bourses.length} bourses vérifiées · ${state.ecoles.length} écoles.</footer>
+    ${renderAuthModal()}
+  `;
+}
+
+initData();
+</script>
+</body>
+</html>
